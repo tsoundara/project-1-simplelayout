@@ -1,0 +1,127 @@
+section.container{
+    border: 10px solid black;
+    /*padding: 10px;*/
+    font-size: 40px;
+    padding: 10px 20px 10px;
+
+    header{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        >*{
+            /*border: 1px dashed black;*/
+        }
+        .logo{
+            background-color: darkgray;
+            height: 50px; width: 50px;
+            border-radius: 50px;
+        }
+        nav{
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+
+            a{
+                background-color: lightgray;
+                color: white;
+                border-radius: 10px;
+                padding: 10px;
+                text-decoration: none;
+                &:hover{
+                    background-color: darkgray;
+                }
+            }
+        }
+        }
+    section.landscape-content{
+        img{
+            width: 100%;
+        }
+        &.bg-image{
+            height: 350px;
+            background-image: url("landscape.jpg");
+            border: 5px solid blue;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            div.context{
+                text-align: center;
+                font-size: 50px;
+            }
+        }
+    }
+    section.products{
+        display: flex;
+        flex-direction: column;
+        padding: 10px;
+        justify-content: space-around;
+        border: 2px solid orange;
+        div.product{
+            padding: 10px;
+            border: 1px dashed green;
+
+            /*pseudo class that applies these properties to the 2nd of the divs whose class also includes product  */
+            &:nth-child(2){
+                border-width: 3px;
+                border-style: solid;
+            }
+            &:nth-child(3){
+                border-width: 3px;
+                border-style: solid;
+            }
+            /*calling using the custom class to apply a style to element that also includes both the class and product*/
+            &.highlighted{
+                border-width: 3px;
+                border-style: solid;
+            }
+            .topLine{
+                display: flex;
+                justify-content: space-between;
+
+                h4,p{
+                    margin-top: 10px;
+                    display: flex;
+                    justify-content: space-between;
+                }
+                p{
+                    text-transform: uppercase;
+                    font-size: 10px;
+                }
+            }
+            img{
+                width: 100%;
+            }
+        }
+    }
+}
+/*overwrite for tablet*/
+@media screen and (min-width: 580px){
+    section.container{
+        section.products{
+            flex-direction: row;
+            flex-wrap: wrap;
+
+            .product{
+                width:45%;
+            }
+        }
+    }
+}
+
+/*overside for desktop
+ */
+@media screen and (min-width: 1100px){
+    section.container{
+        section.products{
+            .product{
+                width: 30%;
+            }
+        }
+    }
+}
+
